@@ -33,5 +33,14 @@ function render(n){current=n;const s=scenes[n];document.getElementById('progress
 function playMusic(){const a=document.getElementById('bgm'),b=document.getElementById('musicBtn');a.volume=.6;a.play().then(()=>{b.textContent='🔊'}).catch(()=>{b.textContent='🔇'});b.classList.add('show');}
 function toggleMusic(){const a=document.getElementById('bgm'),b=document.getElementById('musicBtn');if(a.paused){a.play();b.textContent='🔊'}else{a.pause();b.textContent='🔇'}}
 function backHome(){document.getElementById('main').classList.remove('show');document.getElementById('welcome').style.display='flex';window.scrollTo({top:0,behavior:'smooth'});}
-function confirmRSVP(){const name=document.getElementById('guest').value.trim();const toast=document.getElementById('toast');if(!name){toast.textContent='Escribe tu nombre para continuar.';return;}const msg=`¡Hola! Soy ${name}. Confirmo mi asistencia al bautizo y primer cumpleaños de León Kael el 5 de diciembre de 2026. ¡Muchas gracias por la invitación!`;const url='https://wa.me/527731473532?text='+encodeURIComponent(msg);toast.textContent='Abriendo WhatsApp…';const w=window.open(url,'_blank');if(!w){window.location.href=url;}}
+function confirmRSVP(){
+  const input=document.getElementById('guest');
+  const toast=document.getElementById('toast');
+  const name=(input.value||'').trim();
+  if(!name){toast.textContent='Escribe tu nombre para continuar.';return;}
+  const msg='¡Hola! Soy '+name+'. Confirmo mi asistencia al bautizo y primer cumpleaños de León Kael el 5 de diciembre de 2026. ¡Muchas gracias por la invitación!';
+  const url='https://api.whatsapp.com/send?phone=527731473532&text='+encodeURIComponent(msg);
+  toast.textContent='Abriendo WhatsApp…';
+  window.location.href=url;
+}
 </script></body></html>
